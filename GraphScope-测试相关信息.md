@@ -237,7 +237,7 @@ echo "Install complete, you could find the binary file in the ${PREFIX}/bin"
 <a name="BERBD"></a>
 ### 0. 安装测试运行脚本
 ```bash
-wget https://graphscope.oss-accelerate.aliyuncs.com/graphscope/scripts.tar.gz
+wget https://graphscope.oss-accelerate.aliyuncs.com/scripts.tar.gz
 tar zxvf scripts.tar.gz
 ```
 目录结构：
