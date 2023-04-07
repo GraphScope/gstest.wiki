@@ -32,6 +32,16 @@ https://graphscope.oss-accelerate.aliyuncs.com/datasets/datagen-9_1-fb.tar.zst
 https://graphscope.oss-accelerate.aliyuncs.com/datasets/datagen-9_2-zf.tar.zst
 https://graphscope.oss-accelerate.aliyuncs.com/datasets/graph500-26.tar.zst
 ```
+
+## 下载数据文件及解压
+```bash
+curl --silent --fail https://graphscope.oss-accelerate.aliyuncs.com/datasets/datagen-9_0-fb.tar.zst     | tar -xv --use-compress-program=unzstd
+curl --silent --fail https://graphscope.oss-accelerate.aliyuncs.com/datasets/datagen-9_1-fb.tar.zst     | tar -xv --use-compress-program=unzstd
+curl --silent --fail https://graphscope.oss-accelerate.aliyuncs.com/datasets/datagen-9_2-zf.tar.zst     | tar -xv --use-compress-program=unzstd
+curl --silent --fail https://graphscope.oss-accelerate.aliyuncs.com/datasets/graph500-26.tar.zst        | tar -xv --use-compress-program=unzstd
+curl --silent --fail https://graphscope.oss-accelerate.aliyuncs.com/datasets/com-friendster.tar.zst     | tar -xv --use-compress-program=unzstd
+```
+
 <a name="JUef8"></a>
 ## 下载依赖文件和 GraphScope
 ```bash
