@@ -200,7 +200,7 @@ cmake ..  -DCMAKE_PREFIX_PATH=${PREFIX} \
     -DCMAKE_INSTALL_PREFIX=${PREFIX} \
     -DNETWORKX=OFF \
     -DENABLE_JAVA_SDK=OFF \
-    -DBUILD_TESTS=ON
+    -DBUILD_TESTS=OFF
 make -j
 make install
 
