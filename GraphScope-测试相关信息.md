@@ -203,12 +203,19 @@ echo "Install complete, you could find the binary file in the ${PREFIX}/bin"
 
 <a name="JddHo"></a>
 # 阿里云测试结果
-实例类型：[ecs.r6.8xlarge](https://help.aliyun.com/document_detail/25378.html#r6)<br />配置：32 vCPU（含超线程），256GB Memory, 10G网络<br />测试数据集来源：[https://ldbcouncil.org/benchmarks/graphalytics/](https://ldbcouncil.org/benchmarks/graphalytics/)<br />具体数据集：TODO(yuansi)
+实例类型：[ecs.r6.8xlarge](https://help.aliyun.com/document_detail/25378.html#r6)<br />配置：32 vCPU（含超线程），256GB Memory, 10G网络<br />测试数据集来源：[https://ldbcouncil.org/benchmarks/graphalytics/](https://ldbcouncil.org/benchmarks/graphalytics/)<br />
 
-- datagen-xxx
-   - 顶点数：
-   - 边数：
-- ...
+| Dataset          | 顶点数      | 边数          | Size |
+| ---------------- | ----------- | ------------- | ---- |
+| datagen-9_0-fb   | 12,857,671  | 1,049,527,225 |   XL   |
+| datagen-9_1-fb   | 16,087,483  | 1,342,158,397 |    XL  |
+| datagen-9_2-zf   | 434,943,376 | 1,042,340,732 |     XL |
+| com-friendster   | 65,608,366  | 1,806,067,135 |    XL  |
+| graph500-26      |     32,804,978        |    1,051,922,853           |   XL   |
+| datagen-sf10k-fb |    100,218,750         |   9,404,822,538            |    2XL  |
+| graph500-30                 |   447,797,986          |    17,022,117,362           |  3XL    |
+
+
 <a name="c3Gg8"></a>
 ## 测试结果：
 <a name="cRutt"></a>
