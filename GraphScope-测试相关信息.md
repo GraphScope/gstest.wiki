@@ -6,7 +6,7 @@
 - make 3.82
 - which  (boost dependency)
 - perl  (boost dependency)
-- Python 3.8  # vineyard dependency
+- Python 3.8  (vineyard dependency)
 - cmake v3.24.3
 - openmpi 4.0.5
 - gflags 2.2.2
