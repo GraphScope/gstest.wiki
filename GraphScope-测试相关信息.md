@@ -1,12 +1,13 @@
-<a name="IoIm8"></a>
+<a name="88210852"></a>
 # 准备工作
+
 参考样例系统： CentOS 7<br />依赖
 
 - GCC 8.3.1
 - make 3.82
-- which  (boost dependency)
-- perl  (boost dependency)
-- Python 3.8  (vineyard dependency)
+- which  (boost dependency)
+- perl  (boost dependency)
+- Python 3.8  (vineyard dependency)
 - cmake v3.24.3
 - openmpi 4.0.5
 - gflags 2.2.2
@@ -21,29 +22,41 @@
 - vineyard 0.13.5
 - libclang (python package)
 
-依赖位置 [https://graphscope.oss-accelerate.aliyuncs.com/dependencies/dependencies.tar.gz](https://graphscope.oss-accelerate.aliyuncs.com/dependencies/dependencies.tar.gz)<br />libgrape-lite 位置： [https://graphscope.oss-accelerate.aliyuncs.com/dependencies/libgrape-lite.tar.gz](https://graphscope.oss-accelerate.aliyuncs.com/dependencies/libgrape-lite.tar.gz)<br />graphscope 位置：[https://graphscope.oss-accelerate.aliyuncs.com/dependencies/graphscope.tar.gz](https://graphscope.oss-accelerate.aliyuncs.com/dependencies/graphscope.tar.gz)<br />
+依赖位置 [https://graphscope.oss-accelerate.aliyuncs.com/dependencies/dependencies.tar.gz](https://graphscope.oss-accelerate.aliyuncs.com/dependencies/dependencies.tar.gz)<br />libgrape-lite 位置： [https://graphscope.oss-accelerate.aliyuncs.com/dependencies/libgrape-lite.tar.gz](https://graphscope.oss-accelerate.aliyuncs.com/dependencies/libgrape-lite.tar.gz)<br />graphscope 位置：[https://graphscope.oss-accelerate.aliyuncs.com/dependencies/graphscope.tar.gz](https://graphscope.oss-accelerate.aliyuncs.com/dependencies/graphscope.tar.gz)
 
-<a name="V9rCV"></a>
+
+
+<a name="1cdd96ed"></a>
 ## 数据文件
+
 ```bash
 https://graphscope.oss-accelerate.aliyuncs.com/datasets/com-friendster.tar.zst
 https://graphscope.oss-accelerate.aliyuncs.com/datasets/datagen-9_0-fb.tar.zst
 https://graphscope.oss-accelerate.aliyuncs.com/datasets/datagen-9_1-fb.tar.zst
 https://graphscope.oss-accelerate.aliyuncs.com/datasets/datagen-9_2-zf.tar.zst
 https://graphscope.oss-accelerate.aliyuncs.com/datasets/graph500-26.tar.zst
+https://graphscope.oss-accelerate.aliyuncs.com/datasets/graph500-30.tar.zst
+https://graphscope.oss-accelerate.aliyuncs.com/datasets/datagen-sf10k-fb.tar.zst
 ```
 
+<a name="38812197"></a>
 ## 下载数据文件及解压
+
 ```bash
 curl --silent --fail https://graphscope.oss-accelerate.aliyuncs.com/datasets/datagen-9_0-fb.tar.zst     | tar -xv --use-compress-program=unzstd
 curl --silent --fail https://graphscope.oss-accelerate.aliyuncs.com/datasets/datagen-9_1-fb.tar.zst     | tar -xv --use-compress-program=unzstd
 curl --silent --fail https://graphscope.oss-accelerate.aliyuncs.com/datasets/datagen-9_2-zf.tar.zst     | tar -xv --use-compress-program=unzstd
 curl --silent --fail https://graphscope.oss-accelerate.aliyuncs.com/datasets/graph500-26.tar.zst        | tar -xv --use-compress-program=unzstd
 curl --silent --fail https://graphscope.oss-accelerate.aliyuncs.com/datasets/com-friendster.tar.zst     | tar -xv --use-compress-program=unzstd
+curl --silent --fail https://graphscope.oss-accelerate.aliyuncs.com/datasets/graph500-30.tar.zst        | tar -xv --use-compress-program=unzstd
+curl --silent --fail https://graphscope.oss-accelerate.aliyuncs.com/datasets/datagen-sf10k-fb.tar.zst   | tar -xv --use-compress-program=unzstd
 ```
 
-<a name="JUef8"></a>
+
+
+<a name="072dc177"></a>
 ## 下载依赖文件和 GraphScope
+
 ```bash
 curl -LO https://graphscope.oss-accelerate.aliyuncs.com/dependencies/dependencies.tar.gz
 curl -LO https://graphscope.oss-accelerate.aliyuncs.com/dependencies/libgrape-lite.tar.gz
@@ -55,16 +68,24 @@ tar xzf dependencies.tar.gz -C workdir/
 tar xzf libgrape-lite.tar.gz -C workdir/dependencies/
 tar xzf graphscope.tar.gz -C workdir/dependencies/
 ```
-<a name="fdRbj"></a>
-## 安装基础package 和 gcc-g++  python
+
+
+
+<a name="f1fbab69"></a>
+## 安装基础package 和 gcc-g++  python
+
 ```bash
 yum install centos-release-scl-rh -y
 yum install which perl make devtoolset-8-gcc-c++ rh-python38-python-pip -y
 source /opt/rh/devtoolset-8/enable
 source /opt/rh/rh-python38/enable
 ```
-<a name="hoD4L"></a>
+
+
+
+<a name="cbb1d197"></a>
 ## 安装 GraphScope 依赖及 GraphScope
+
 ```bash
 #!/bin/bash
 set -euxo pipefail
@@ -205,30 +226,108 @@ make -j
 make install
 
 echo "Install complete, you could find the binary file in the ${PREFIX}/bin"
-# 所有依赖及 graphscope 安装完毕，可执行文件位于 ${PREFIX}/bin/ 
+# 所有依赖及 graphscope 安装完毕，可执行文件位于 ${PREFIX}/bin/
 ```
-<a name="GALKS"></a>
+
+
+
+<a name="7f8e79df"></a>
 ## GraphScope执行
-考虑到载图时间较长，GraphScope支持对图作序列化，在将原始图文件（边文件.e 和点文件 .v）载入内存后，可以生成序列化文件。从序列化文件载图的速度远快于从原始文件中载图。<br />TODO(lxj): 自动执行脚本（最好有下载链接）
+为了提供方便的运行测试脚本帮助复现测试结果，我们提供了以下的测试脚本。
+<a name="BERBD"></a>
+### 0. 安装测试运行脚本
+```bash
+wget https://graphscope.oss-accelerate.aliyuncs.com/graphscope/scripts.tar.gz
+tar zxvf scripts.tar.gz
+```
+目录结构：
+```bash
+├── from_raw_data		# 从裸数据进行相关测试的脚本代码（反复载图时间较长）
+│   ├── run_all.sh
+│   ├── run_com-friendster.sh
+│   ├── run_datagen-9_0-fb.sh
+│   ├── run_datagen-9_1-fb.sh
+│   ├── run_datagen-9_2-zf.sh
+│   ├── run_datagen-sf10k-fb.sh
+│   ├── run_graph500-26.sh
+│   └── run_graph500-30.sh
+│
+└── from_serialization   # 从裸数据生成序列化文件，并反复利用序列化文件（反复载图的时间较短）
+    ├── run_all.sh
+    ├── run_com-friendster.sh
+    ├── run_datagen-9_0-fb.sh
+    ├── run_datagen-9_1-fb.sh
+    ├── run_datagen-9_2-zf.sh
+    ├── run_datagen-sf10k-fb.sh
+    ├── run_graph500-26.sh
+    ├── run_graph500-30.sh
+    └── serialize_all.sh
+```
+<a name="BmhGb"></a>
+### 1. 载入原始文件查询
+```bash
+cd scripts/from_raw_data
+./run_all.sh <PREFIX> <DATASETS> <OUTPUT_DIR> <HOSTFILE>
+```
+脚本run_all.sh接受4个参数：
 
-<a name="JddHo"></a>
+- PREFIX：即GraphScope安装的目录，在此目录下有可执行文件 bin/run_app
+- DATASETS：即原始文件所在的目录，包含 datagen-9_0-fb.v 等文件
+- OUTPUT_DIR：输出文件所在的目录，如使用4节点上在datagen-9_0-fb上做SSSP查询，输出文件将置于此目录的datagen-9_0-fb-SSSP-4子目录下
+- HOSTFILE：MPI用的HOSTFILE，**注意：如果用slurm请自行修改代码。**
+
+该模式因为需要反复载图，可能载图时间较长。
+<a name="CXk5h"></a>
+### 2. 先序列化，后执行
+考虑到载图时间较长，GraphScope支持对图作序列化，在将原始图文件（边文件.e 和点文件 .v）载入内存后，可以生成序列化文件。从序列化文件载图的速度远快于从原始文件中载图。
+
+```bash
+cd scripts/from_serialization
+./serialize_all.sh <PREFIX> <DATASETS> <CACHE> <HOSTFILE>
+./run_all.sh <PREFIX> <CACHE> <OUTPUT_DIR> <HOSTFILE>
+```
+以这种方式执行，需要额外指定：
+
+- _CACHE：即用于存放序列化文件的目录，datagen-9_0-fb以带权4分区方式载图后，序列化文件将置于此目录的 datagen-9_0-fb_W_4 下_
+- PREFIX：即GraphScope安装的目录，在此目录下有可执行文件 bin/run_app
+- DATASETS：即原始文件所在的目录，包含 datagen-9_0-fb.v 等文件
+- OUTPUT_DIR：输出文件所在的目录，如使用4节点上在datagen-9_0-fb上做SSSP查询，输出文件将置于此目录的datagen-9_0-fb-SSSP-4子目录下
+- HOSTFILE：MPI用的HOSTFILE，**注意：如果用slurm请自行修改代码。**
+<a name="il0sP"></a>
+### 3. 测试结果查看
+每跑完一个查询，会输出一组日志，像这样类似，其中0.348577 sec 为运行时间。
+> Timing results:<br />- load graph: 38.0119 sec
+
+- load application: 0.0591729 sec
+
+- run algorithm: 0.348577 sec
+
+- print output: 0.566822 sec
+
+<a name="6bdb647a"></a>
 # 阿里云测试结果
-实例类型：[ecs.r6.8xlarge](https://help.aliyun.com/document_detail/25378.html#r6)<br />配置：32 vCPU（含超线程），256GB Memory, 10G网络<br />测试数据集来源：[https://ldbcouncil.org/benchmarks/graphalytics/](https://ldbcouncil.org/benchmarks/graphalytics/)<br />
 
-| Dataset          | 顶点数      | 边数          | Size |
-| ---------------- | ----------- | ------------- | ---- |
-| datagen-9_0-fb   | 12,857,671  | 1,049,527,225 |   XL   |
-| datagen-9_1-fb   | 16,087,483  | 1,342,158,397 |    XL  |
-| datagen-9_2-zf   | 434,943,376 | 1,042,340,732 |     XL |
-| com-friendster   | 65,608,366  | 1,806,067,135 |    XL  |
-| graph500-26      |     32,804,978        |    1,051,922,853           |   XL   |
-| datagen-sf10k-fb |    100,218,750         |   9,404,822,538            |    2XL  |
-| graph500-30                 |   447,797,986          |    17,022,117,362           |  3XL    |
+实例类型：[ecs.r6.8xlarge](https://help.aliyun.com/document_detail/25378.html#r6)<br />配置：32 vCPU（含超线程），256GB Memory, 10G网络<br />测试数据集来源：[https://ldbcouncil.org/benchmarks/graphalytics/](https://ldbcouncil.org/benchmarks/graphalytics/)
+
+| Dataset | 顶点数 | 边数 | Size |
+| --- | --- | --- | --- |
+| datagen-9_0-fb | 12,857,671 | 1,049,527,225 | XL |
+| datagen-9_1-fb | 16,087,483 | 1,342,158,397 | XL |
+| datagen-9_2-zf | 434,943,376 | 1,042,340,732 | XL |
+| com-friendster | 65,608,366 | 1,806,067,135 | XL |
+| graph500-26 | 32,804,978 | 1,051,922,853 | XL |
+| datagen-sf10k-fb | 100,218,750 | 9,404,822,538 | 2XL |
+| graph500-30 | 447,797,986 | 17,022,117,362 | 3XL |
 
 
-<a name="c3Gg8"></a>
+
+
+<a name="72695a16"></a>
 ## 测试结果：
-<a name="cRutt"></a>
+
+
+
+<a name="45d6c03d"></a>
 ### GraphScope （GRAPE）：
 |  | 算法 | 4节点 | 8节点 | 16节点 | 32节点 | 64节点 | 128节点 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -265,21 +364,24 @@ echo "Install complete, you could find the binary file in the ${PREFIX}/bin"
 |  | PageRankPush | 21.4994 | 12.5509 | 8.77242 | 8.69801 | 6.89424 | 3.58938 |
 |  | CDLP | 24.7726 | 13.6073 | 8.31172 | 5.86272 | 4.18771 | 2.86239 |
 |  | LCC | 87.5087 | 63.8558 | 48.7848 | 40.4571 | 34.7831 | 33.2303 |
-| datagen-sf10k-fb | SSSP |  |  | 1.77466 | 1.19015 | 1.06746 | 1.07463 |
-|  | WCC |  |  | 2.41394 | 1.70142 | 1.34308 | 1.37707 |
-|  | BFS |  |  | 0.251214 | 0.275202 | 0.323299 | 0.343486 |
-|  | PageRank Pull |  |  | 4.60833 | 3.93996 | 4.39752 | 7.86756 |
-|  | PageRankPush |  |  | 23.0443 | 13.0355 | 7.90186 | 5.44362 |
-|  | CDLP |  |  | 19.8431 | 10.505 | 5.99665 | 3.87378 |
-|  | LCC |  |  | 59.1984 | 45.7294 | 38.1072 | 45.3516 |
-| graph500-30 | WCC |  |  |  | 8.17802 | 7.83467 | 9.54719 |
-|  | BFS |  |  |  | 1.90809 | 1.4565 | 1.19011 |
-|  | PageRank Pull |  |  |  | 19.996 | 12.8333 | 11.8368 |
-|  | PageRankPush |  |  |  | 42.1587 | 34.3007 | 34.3193 |
-|  | CDLP |  |  |  | 26.1064 | 17.5927 | 13.7508 |
+| datagen-sf10k-fb | SSSP | NOT TESTED | NOT TESTED | 1.77466 | 1.19015 | 1.06746 | 1.07463 |
+|  | WCC | NOT TESTED | NOT TESTED | 2.41394 | 1.70142 | 1.34308 | 1.37707 |
+|  | BFS | NOT TESTED | NOT TESTED | 0.251214 | 0.275202 | 0.323299 | 0.343486 |
+|  | PageRank Pull | NOT TESTED | NOT TESTED | 4.60833 | 3.93996 | 4.39752 | 7.86756 |
+|  | PageRankPush | NOT TESTED | NOT TESTED | 23.0443 | 13.0355 | 7.90186 | 5.44362 |
+|  | CDLP | NOT TESTED | NOT TESTED | 19.8431 | 10.505 | 5.99665 | 3.87378 |
+|  | LCC | NOT TESTED | NOT TESTED | 59.1984 | 45.7294 | 38.1072 | 45.3516 |
+| graph500-30 | WCC | NOT TESTED | NOT TESTED | NOT TESTED | 8.17802 | 7.83467 | 9.54719 |
+|  | BFS | NOT TESTED | NOT TESTED | NOT TESTED | 1.90809 | 1.4565 | 1.19011 |
+|  | PageRank Pull | NOT TESTED | NOT TESTED | NOT TESTED | 19.996 | 12.8333 | 11.8368 |
+|  | PageRankPush | NOT TESTED | NOT TESTED | NOT TESTED | 42.1587 | 34.3007 | 34.3193 |
+|  | CDLP | NOT TESTED | NOT TESTED | NOT TESTED | 26.1064 | 17.5927 | 13.7508 |
 
-- PageRank有两个算法，Push和Pull，Pull有低并行度相对较好的性能，Push有较好的扩展能力。GraphScope暂未做自动调优
-<a name="CE6t3"></a>
+
+- PageRank有两个算法，Push和Pull，Pull低并行度时相对较好的性能，但Push有较好的伸缩能力。GraphScope暂未做自动调优。
+- 2XL的图从16节点开始测试，3XL从32节点开始测试。
+
+<a name="bb74daca"></a>
 ### Gemini（供参考）：
 | Dataset | 算法 | 4节点 | 8节点 | 16节点 | 32节点 | 64节点 | 128节点 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -303,6 +405,7 @@ echo "Install complete, you could find the binary file in the ${PREFIX}/bin"
 |  | cc | 4.7264246666666665 | 3.3051865 | 3.5557415000000003 | 4.4265291666666675 | 5.772927 | 8.4606045 |
 |  | bfs | 2.3036214999999998 | 1.4610973333333332 | 2.1071563333333336 | 3.168636 | 4.7257115 | 7.2656643333333335 |
 |  | pagerank | 6.2419641666666665 | 4.953440999999999 | 4.406334666666667 | 4.440775833333333 | 5.5925815000000005 | 8.633276666666667 |
+
 
 注：Gemini 的 SSSP 不能在无属性图 （com-friendster, graph500-26) 上运行，所以结果为 N/A
 
