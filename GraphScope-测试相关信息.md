@@ -198,7 +198,7 @@ make -j
 make install
 
 # 安装 libgrape-lite
-cd ${DIR}/v6d-0.13.4/modules/graph/thirdparty/libgrape-lite
+cd ${DIR}/libgrape-lite
 cmake . -DCMAKE_PREFIX_PATH="${PREFIX}" \
     -DCMAKE_INSTALL_PREFIX="${PREFIX}"
 make -j
